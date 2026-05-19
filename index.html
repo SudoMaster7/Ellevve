@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELLEVVE | Official Site</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --midnight-violet: #0f031e;
+            --deep-purple: #1a082e;
+            --imperial-gold: #d4af37;
+            --soft-gold: #f3e5ab;
+            --white-glow: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--midnight-violet) 0%, var(--deep-purple) 50%, #280b47 100%);
+            color: var(--white-glow);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Efeito de Partículas / Chama Violeta Sutil de Fundo */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 20%, rgba(147, 51, 234, 0.15) 0%, transparent 60%),
+                        radial-gradient(circle at 50% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Container Principal */
+        .wrapper {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            justify-content: space-between;
+        }
+
+        /* Seletor de Idiomas Superior */
+        .lang-switcher {
+            align-self: flex-end;
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--white-glow);
+            padding: 0.5rem 1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            text-transform: uppercase;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            border-color: var(--imperial-gold);
+            color: var(--imperial-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        /* Seção do Logo */
+        header {
+            text-align: center;
+            margin-top: 5vh;
+            margin-bottom: 8vh;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2vh;
+            margin-bottom: 5vh;
+        }
+
+        .video-logo {
+            max-width: 320px; /* Controla a largura para não quebrar o layout */
+            height: auto;
+            border-radius: 12px; /* Suaviza as bordas do vídeo */
+            filter: drop-shadow(0 0 25px rgba(147, 51, 234, 0.4)); /* Brilho violeta ao redor */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-logo, .fallback-img {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            filter: drop-shadow(0 0 25px rgba(147, 51, 234, 0.4));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s ease;
+        }
+
+        .video-logo:hover, .fallback-img:hover {
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 768px) {
+            .video-logo, .fallback-img {
+                max-width: 240px; /* Ajuste perfeito para smartphones */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .video-logo {
+                max-width: 240px; /* Ajuste para telas de celular */
+            }
+        }
+
+        .logo-container img {
+            max-width: 280px;
+            height: auto;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
+            transition: transform 0.5s ease;
+        }
+
+        .logo-container img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Seção de Afirmações */
+        .affirmations-container {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .affirmation-item {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--soft-gold);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1.2s ease forwards;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .affirmation-item:nth-child(1) { animation-delay: 0.5s; }
+        .affirmation-item:nth-child(2) { animation-delay: 1s; }
+        .affirmation-item:nth-child(3) { animation-delay: 1.5s; }
+
+        /* Rodapé / Em Breve */
+        footer {
+            text-align: center;
+            margin-top: 8vh;
+            margin-bottom: 3vh;
+            animation: fadeIn 2s ease;
+            animation-delay: 1.8s;
+            animation-fill-mode: both;
+        }
+
+        .footer-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--imperial-gold);
+            letter-spacing: 6px;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .coming-soon {
+            font-size: 0.85rem;
+            font-weight: 200;
+            letter-spacing: 4px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+        }
+
+        /* Animações Premium */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .affirmation-item { font-size: 1.2rem; margin-bottom: 2.5rem; }
+            .footer-brand { font-size: 1.6rem; }
+            .logo-container img { max-width: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="switchLang('br')">BR</button>
+            <button class="lang-btn" onclick="switchLang('fr')">FR</button>
+            <button class="lang-btn" onclick="switchLang('en')">EN</button>
+        </div>
+
+        <header>
+            <div class="logo-container">
+                <video autoplay loop muted playsinline class="video-logo" poster="206756.png">
+                    <source src="video-logo.mp4" type="video/mp4">
+                    
+                    <img src="image-logo.png" alt="ELLEVVE Logo" class="fallback-img">
+                </video>
+            </div>
+        </header>
+
+        <main class="affirmations-container">
+            <p class="affirmation-item" id="aff1">EU SOU a expansão infinita do amor divino e da paz absoluta.</p>
+            <p class="affirmation-item" id="aff2">EU SOU a luz eterna que preenche o agora com harmonia, opulência e plenitude.</p>
+            <p class="affirmation-item" id="aff3">EU SOU a presença majestosa que eleva e ilumina toda a criação.</p>
+        </main>
+
+        <footer>
+            <div class="footer-brand" id="footerBrand">EU SOU ELLEVVE</div>
+            <div class="coming-soon" id="comingSoon">Em breve atualizações...</div>
+        </footer>
+    </div>
+
+    <script>
+        const translations = {
+            br: {
+                aff1: "EU SOU a expansão infinita do amor divino e da paz absoluta.",
+                aff2: "EU SOU a luz eterna que preenche o agora com harmonia, opulência e plenitude.",
+                aff3: "EU SOU a presença majestosa que eleva e ilumina toda a criação.",
+                brand: "EU SOU ELLEVVE",
+                soon: "Em breve atualizações..."
+            },
+            fr: {
+                aff1: "JE SUIS l'expansion infinie de l'amour divin et de la paix absolue.",
+                aff2: "JE SUIS la lumière éternelle qui remplit le présent d'harmonie, d'opulence et de plénitude.",
+                aff3: "JE SUIS la présence majestueuse qui élève et illumine toute la création.",
+                brand: "JE SUIS ELLEVVE",
+                soon: "Mises à jour bientôt..."
+            },
+            en: {
+                aff1: "I AM the infinite expansion of divine love and absolute peace.",
+                aff2: "I AM the eternal light filling the present with harmony, opulence, and fullness.",
+                aff3: "I AM the majestic presence that elevates and illuminates all creation.",
+                brand: "I AM ELLEVVE",
+                soon: "Updates coming soon..."
+            }
+        };
+
+        function switchLang(lang) {
+            document.getElementById('aff1').innerText = translations[lang].aff1;
+            document.getElementById('aff2').innerText = translations[lang].aff2;
+            document.getElementById('aff3').innerText = translations[lang].aff3;
+            document.getElementById('footerBrand').innerText = translations[lang].brand;
+            document.getElementById('comingSoon').innerText = translations[lang].soon;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
